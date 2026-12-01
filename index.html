@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кофе сейчас — Калининград, Советский пр-т 47А</title>
+<meta name="description" content="Кофейня «Кофе сейчас» в Калининграде: кофе, десерты, комбо-наборы и скидки.">
+<!-- Нужен для работы внутри Telegram (Mini App). Вне Telegram ничего не ломает -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{--bg:#1e1b19;--panel:#2a2623;--brick:#8b3a2b;--copper:#d9863a;--text:#efe6dc;--muted:#a89c90}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:"Courier New",monospace;background:var(--bg);color:var(--text);line-height:1.55}
+  h1,h2,h3{font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:2px;font-weight:normal}
+  a{color:inherit}
+
+  /* БЫСТРОЕ МЕНЮ */
+  .quick{position:sticky;top:0;z-index:10;background:#111;border-bottom:3px solid var(--copper);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;white-space:nowrap}
+  .quick a{color:var(--text);text-decoration:none;padding:6px 14px;border:1px solid var(--muted);font-size:.9rem;text-transform:uppercase}
+  .quick a:hover,.quick a.hot{background:var(--copper);color:#111;border-color:var(--copper)}
+
+  /* ШАПКА */
+  .hero{text-align:center;padding:90px 20px;background:
+    linear-gradient(rgba(20,16,14,.78),rgba(20,16,14,.88)),
+    repeating-linear-gradient(0deg,var(--brick) 0 28px,#6e2c20 28px 30px),
+    repeating-linear-gradient(90deg,transparent 0 78px,#5a2319 78px 80px);}
+  .hero h1{font-size:3.2rem;color:var(--copper)}
+  .hero p{margin-top:10px;color:var(--muted)}
+  .today{display:inline-block;margin-top:22px;border:2px dashed var(--copper);padding:8px 18px}
+
+  section{max-width:960px;margin:0 auto;padding:50px 18px}
+  h2{font-size:2.2rem;color:var(--copper);border-bottom:2px solid var(--brick);padding-bottom:8px;margin-bottom:24px}
+  h3{font-size:1.2rem;margin:24px 0 10px}
+
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dotted #4a423c}
+  .row small{display:block;color:var(--muted)}
+  .price{color:var(--copper);font-weight:bold;white-space:nowrap}
+  .note{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+  /* КОМБО */
+  .combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .combo{background:var(--panel);border:3px solid var(--copper);padding:22px;position:relative}
+  .combo .badge{position:absolute;top:-14px;right:14px;background:var(--brick);padding:4px 12px;font-size:.85rem}
+  .combo h3{margin-top:0;font-size:1.5rem}
+  .combo .big{font-size:2.2rem;color:var(--copper);font-family:Impact,sans-serif}
+
+  /* СКИДКИ */
+  .discounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .disc{background:var(--panel);border-left:6px solid var(--brick);padding:18px}
+  .disc b{font-size:2rem;color:var(--copper);display:block;font-family:Impact,sans-serif}
+  .say{margin-top:20px;padding:16px;background:#111;border:1px dashed var(--copper)}
+
+  /* ДЕСЕРТЫ */
+  details{background:var(--panel);margin:8px 0;padding:10px 14px;border-left:4px solid var(--copper)}
+  summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+  details p{margin-top:8px;color:var(--muted);font-size:.9rem}
+  details p b{color:var(--text)}
+
+  /* ЧАСЫ */
+  .hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted #4a423c;max-width:420px}
+
+  /* КОНТАКТЫ И КНОПКИ */
+  .address{font-size:1.2rem;margin-bottom:18px}
+  .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .btn{display:block;text-align:center;text-decoration:none;padding:14px 16px;background:var(--panel);border:2px solid var(--copper);text-transform:uppercase;letter-spacing:1px}
+  .btn:hover{background:var(--copper);color:#111}
+  .btn.main{background:var(--copper);color:#111;font-weight:bold}
+
+  footer{background:#111;text-align:center;padding:28px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- ===== БЫСТРАЯ НАВИГАЦИЯ ===== -->
+<nav class="quick">
+  <a class="hot" href="#combo">🔥 Комбо</a>
+  <a class="hot" href="#discounts">% Скидки</a>
+  <a href="#coffee">Кофе</a>
+  <a href="#notcoffee">Не кофе</a>
+  <a href="#lemonade">Лимонады</a>
+  <a href="#food">Сэндвичи</a>
+  <a href="#desserts">Десерты</a>
+  <a href="#hours">Часы</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<!-- ===== ШАПКА ===== -->
+<header class="hero">
+  <h1>☕ Кофе сейчас</h1>
+  <p>Калининград · Советский проспект, 47А</p>
+  <div class="today" id="today">Режим работы ниже ↓</div>
+</header>
+
+<!-- ===== КОМБО ===== -->
+<section id="combo">
+  <h2>Комбо-наборы</h2>
+  <div class="combos">
+    <div class="combo">
+      <span class="badge">выгода до 60 ₽</span>
+      <h3>Панини + кофе</h3>
+      <p>Американо, латте или капучино 250 мл</p>
+      <div class="big">379 ₽</div>
+    </div>
+    <div class="combo">
+      <span class="badge">выгода до 60 ₽</span>
+      <h3>Сэндвич + кофе</h3>
+      <p>Американо, латте или капучино 250 мл</p>
+      <div class="big">299 ₽</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== СКИДКИ ===== -->
+<section id="discounts">
+  <h2>Скидки — всегда</h2>
+  <div class="discounts">
+    <div class="disc"><b>−10%</b>Военным<br><small>при предъявлении удостоверения</small></div>
+    <div class="disc"><b>−10%</b>Мамам с колясками</div>
+    <div class="disc"><b>−10%</b>Студентам и школьникам<br><small>при предъявлении удостоверения</small></div>
+  </div>
+  <div class="say">
+    💬 <b>Как получить скидку:</b> просто скажите на кассе, например: «Здравствуйте! Мне положена скидка — я студент / военный / мама с коляской». Мы с радостью её применим!
+  </div>
+</section>
+
+<!-- ===== КОФЕ ===== -->
+<section id="coffee">
+  <h2>Кофе</h2>
+  <div class="row"><span>Двойной эспрессо</span><span class="price">160 ₽</span></div>
+  <div class="row"><span>Американо</span><span class="price">160 ₽</span></div>
+  <div class="row"><span>Капучино<small>250 мл / 350 мл</small></span><span class="price">195 / 235 ₽</span></div>
+  <div class="row"><span>Латте<small>250 мл / 350 мл, цены как у капучино</small></span><span class="price">195 / 235 ₽</span></div>
+  <div class="row"><span>Раф</span><span class="price">290 ₽</span></div>
+  <div class="row"><span>Флэт уайт</span><span class="price">215 ₽</span></div>
+  <div class="row"><span>Бамбл</span><span class="price">295 ₽</span></div>
+  <div class="row"><span>Сырный латте / капучино<small>350 мл</small></span><span class="price">290 ₽</span></div>
+  <div class="row"><span>Айс латте<small>400 мл</small></span><span class="price">300 ₽</span></div>
+
+  <h3>Добавки</h3>
+  <div class="row"><span>Сироп 30 мл<small>много вкусов, уточняйте на баре</small></span><span class="price">30 ₽</span></div>
+  <div class="row"><span>Топпинг 30 мл<small>вкусы уточняйте на баре</small></span><span class="price">30 ₽</span></div>
+</section>
+
+<!-- ===== НЕ КОФЕ ===== -->
+<section id="notcoffee">
+  <h2>Не кофе</h2>
+  <div class="row"><span>Какао<small>250 мл / 350 мл</small></span><span class="price">220 / 260 ₽</span></div>
+  <div class="row"><span>Горячий шоколад<small>250 мл / 350 мл, цены как у какао</small></span><span class="price">220 / 260 ₽</span></div>
+  <div class="row"><span>Матча (айс / хот)<small>400 мл</small></span><span class="price">260 ₽</span></div>
+  <div class="row"><span>Молочный коктейль<small>350 мл</small></span><span class="price">240 ₽</span></div>
+  <div class="row"><span>Чай пакетированный<small>350 мл</small></span><span class="price">82 ₽</span></div>
+  <div class="row"><span>Мороженое ваниль<small>80 г</small></span><span class="price">135 ₽</span></div>
+
+  <h3>Фирменный чай · 450 мл · 245 ₽</h3>
+  <div class="row"><span>Солнечная облепиха</span></div>
+  <div class="row"><span>Летняя нежность<small>клубника + персик: сладкий вкус лета даже в холодные дни</small></span></div>
+  <div class="row"><span>Ягодный вихрь<small>гранат + смородина: насыщенный цвет и энергия природы</small></span></div>
+</section>
+
+<!-- ===== ЛИМОНАДЫ ===== -->
+<section id="lemonade">
+  <h2>Лимонады</h2>
+  <div class="row"><span>Гранат — смородина</span></div>
+  <div class="row"><span>Киви — фейхоа</span></div>
+  <div class="row"><span>Ананас — помело</span></div>
+  <div class="row"><span>Кактус — орхидея</span></div>
+  <p class="note">Цену на лимонады уточняйте на баре.</p>
+</section>
+
+<!-- ===== СЭНДВИЧИ ===== -->
+<section id="food">
+  <h2>Сэндвичи и панини</h2>
+  <details>
+    <summary><span>Сэндвич</span><span class="price">165 ₽</span></summary>
+    <p><b>Состав:</b> соус «Тысяча островов», курица, яйцо, майонез, пекинская капуста, сыр.</p>
+  </details>
+  <details>
+    <summary><span>Панини</span><span class="price">245 ₽</span></summary>
+    <p><b>Состав:</b> соус «Тысяча островов», куриное филе 50 г, сыр около 20 г.<br>
+    <b>Булочка на выбор:</b> сырная или мультизлаковая.</p>
+  </details>
+</section>
+
+<!-- ===== ДЕСЕРТЫ ===== -->
+<section id="desserts">
+  <h2>Десерты</h2>
+  <p class="note">Нажмите на десерт, чтобы увидеть состав и аллергены.</p>
+
+  <details>
+    <summary><span>Тарталетка «Дубайская»</span><span class="price">190 ₽</span></summary>
+    <p>Кремовая начинка с ореховыми нотами, ванилью и лёгкой карамельной сладостью. Рассыпчатое песочное тесто, хруст кукурузных хлопьев и фисташек.</p>
+    <p><b>Основной состав:</b> пшеничная мука, творожный крем на растительных маслах, сливки, паста из фисташек и арахиса, кукурузные хлопья, яйцо, глазурь.<br>
+    <b>На 100 г:</b> белки 5,6 г · жиры 30,1 г · углеводы 47,4 г · 482 ккал<br>
+    <b>Аллергены:</b> молоко, яйцо, арахис, фисташки, глютен, соя.<br>
+    <b>Производитель:</b> ООО «Десертные истории Плюс», Россия.</p>
+  </details>
+
+  <details>
+    <summary><span>Тарталетка «Сникерс»</span><span class="price">190 ₽</span></summary>
+    <p>Насыщенная нота арахиса и карамели, сливочный крем, тонкий аромат ванили. Хрустящая основа и нежная начинка с кусочками арахиса.</p>
+    <p><b>Основной состав:</b> пшеничная мука, творожный и сливочный кремы, арахис, карамель, сливочное масло.<br>
+    <b>На 100 г:</b> белки 5,4 г · жиры 27,6 г · углеводы 39,3 г · 428 ккал<br>
+    <b>Аллергены:</b> арахис, молоко, соя, глютен.<br>
+    <b>Производитель:</b> ООО «Десертные истории Плюс», Россия.</p>
+  </details>
+
+  <details>
+    <summary><span>Эклер «Манго-маракуйя»</span><span class="price">155 ₽</span></summary>
+    <p>Воздушное заварное тесто, заварной крем с пюре манго и маракуйи, сверху мягкая глазурь. Сладость манго оттеняет кислинка маракуйи, лёгкое фруктовое послевкусие без приторности.</p>
+    <p><b>Основной состав:</b> молоко, яйцо, пшеничная мука, пюре манго и маракуйи, сливочно-растительные кремы, глазурь.<br>
+    <b>На 100 г:</b> белки 4,0 г · жиры 16,2 г · углеводы 27,1 г · 269 ккал<br>
+    <b>Аллергены:</b> яйцо, молоко, глютен. Могут быть следы орехов, сои, кунжута.<br>
+    <b>Производитель:</b> ООО «Десертные истории Плюс», Россия.</p>
+  </details>
+
+  <details>
+    <summary><span>Эклер «Пекан»</span><span class="price">155 ₽</span></summary>
+    <p>Классический заварной эклер с ореховым вкусом пекана. Нежная корочка и кремовая начинка.</p>
+    <p><b>Аллергены:</b> яйцо, молоко, глютен, орехи (пекан).</p>
+    <!-- TODO: в присланном файле для эклера «Пекан» было скопировано описание «Манго-маракуйя». Вставьте настоящий состав. -->
+  </details>
+
+  <details>
+    <summary><span>Донат</span><span class="price">55 ₽</span></summary>
+    <p>Классический дрожжевой пончик, обжаренный во фритюре, в клубничной сахарной глазури, с клубничной начинкой.</p>
+    <p><b>На 100 г:</b> белки 4 г · жиры 21 г · углеводы 43 г · 384 ккал<br>
+    <b>Аллергены:</b> глютен, молоко. Может содержать следы орехов.</p>
+  </details>
+
+  <details>
+    <summary><span>Трубочка со сгущёнкой</span><span class="price">115 ₽</span></summary>
+    <p><b>Состав:</b> пшеничная мука, меланж, соль, маргарин, сахар, ванилин, варёное сгущённое молоко.</p>
+  </details>
+
+  <details>
+    <summary><span>Муравейник</span><span class="price">75 ₽</span></summary>
+    <p><b>Состав:</b> пшеничная мука, маргарин, меланж, соль, сахар, сгущённое молоко, ванилин, шоколад.</p>
+  </details>
+
+  <details>
+    <summary><span>Пирожное «Картошка»</span><span class="price">105 ₽</span></summary>
+    <p><b>Состав:</b> пшеничная мука, меланж, соль, сахар, сгущённое молоко, ванилин.</p>
+  </details>
+</section>
+
+<!-- ===== РЕЖИМ РАБОТЫ ===== -->
+<section id="hours">
+  <h2>Режим работы</h2>
+  <div class="hours">
+    <div data-day="1"><span>Понедельник</span><span>08:00 – 20:00</span></div>
+    <div data-day="2"><span>Вторник</span><span>08:00 – 20:00</span></div>
+    <div data-day="3"><span>Среда</span><span>08:00 – 20:00</span></div>
+    <div data-day="4"><span>Четверг</span><span>08:00 – 20:00</span></div>
+    <div data-day="5"><span>Пятница</span><span>08:00 – 20:00</span></div>
+    <div data-day="6"><span>Суббота</span><span>09:00 – 20:00</span></div>
+    <div data-day="0"><span>Воскресенье</span><span>10:00 – 20:00</span></div>
+  </div>
+</section>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<section id="contacts">
+  <h2>Контакты и отзывы</h2>
+  <p class="address">📍 г. Калининград, Советский проспект, 47А</p>
+  <div class="btns">
+    <a class="btn main" href="https://t.me/ZdesISeychas_kld_bot" target="_blank" rel="noopener">⭐ Оставить отзыв (Telegram-бот)</a>
+    <a class="btn" href="https://www.instagram.com/roman_kvasnitskiy?bqrl=MXJrZ2RpN3NsMXUyYw%3D%3D&utm_source=qr" target="_blank" rel="noopener">📸 Instagram</a>
+    <a class="btn" href="https://yandex.ru/maps/org/kofe_seychas/92180884721?si=9132n1evdxbufpkfyb8dkeavjm" target="_blank" rel="noopener">🗺 Яндекс Карты</a>
+    <a class="btn" href="https://2gis.ru/kaliningrad/geo/70000001118636494?inv_by=ad8993f0f02d4388a1f8eac87a79a303&inv_ts=1796143465" target="_blank" rel="noopener">🗺 2ГИС</a>
+  </div>
+</section>
+
+<footer>© Кофе сейчас · Калининград</footer>
+
+<script>
+  // Часы работы на сегодня
+  var d = new Date().getDay();
+  var open = (d === 0) ? 10 : (d === 6) ? 9 : 8;
+  document.getElementById('today').textContent = 'Сегодня работаем с ' + open + ':00 до 20:00';
+  var today = document.querySelector('.hours div[data-day="' + d + '"]');
+  if (today) { today.style.color = '#d9863a'; today.style.fontWeight = 'bold'; }
+
+  // Режим Telegram Mini App
+  if (window.Telegram && Telegram.WebApp) {
+    var tg = Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    // ссылки на t.me открываем средствами Telegram, остальные во внешнем браузере
+    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (a.href.indexOf('https://t.me/') === 0) tg.openTelegramLink(a.href);
+        else tg.openLink(a.href);
+      });
+    });
+  }
+</script>
+</body>
+</html>
