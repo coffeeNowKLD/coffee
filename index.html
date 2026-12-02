@@ -4,70 +4,96 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кофе сейчас — Калининград, Советский пр-т 47А</title>
-<meta name="description" content="Кофейня «Кофе сейчас» в Калининграде: кофе, десерты, комбо-наборы и скидки.">
+<meta name="description" content="Кофейня «Кофе сейчас» в Калининграде: кофе, десерты, комбо-наборы и скидки. Повод не нужен.">
 <!-- Нужен для работы внутри Telegram (Mini App). Вне Telegram ничего не ломает -->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#1e1b19;--panel:#2a2623;--brick:#8b3a2b;--copper:#d9863a;--text:#efe6dc;--muted:#a89c90}
+  :root{--bg:#121110;--panel:#1d1a17;--brick:#b8571f;--copper:#f0a63a;--text:#f3ece2;--muted:#a79c8e;--line:#3a332c}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:70px}
-  body{font-family:"Courier New",monospace;background:var(--bg);color:var(--text);line-height:1.55}
-  h1,h2,h3{font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:2px;font-weight:normal}
+  body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  h1,h2,h3{font-family:"Russo One","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:1px;font-weight:normal}
   a{color:inherit}
 
   /* БЫСТРОЕ МЕНЮ */
-  .quick{position:sticky;top:0;z-index:10;background:#111;border-bottom:3px solid var(--copper);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;white-space:nowrap}
-  .quick a{color:var(--text);text-decoration:none;padding:6px 14px;border:1px solid var(--muted);font-size:.9rem;text-transform:uppercase}
+  .quick{position:sticky;top:0;z-index:10;background:#0b0a09;border-bottom:3px solid var(--copper);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;white-space:nowrap}
+  .quick a{color:var(--text);text-decoration:none;padding:6px 14px;border:1px solid var(--line);font-size:.85rem;text-transform:uppercase;letter-spacing:.5px}
   .quick a:hover,.quick a.hot{background:var(--copper);color:#111;border-color:var(--copper)}
 
   /* ШАПКА */
-  .hero{text-align:center;padding:90px 20px;background:
-    linear-gradient(rgba(20,16,14,.78),rgba(20,16,14,.88)),
-    repeating-linear-gradient(0deg,var(--brick) 0 28px,#6e2c20 28px 30px),
-    repeating-linear-gradient(90deg,transparent 0 78px,#5a2319 78px 80px);}
-  .hero h1{font-size:3.2rem;color:var(--copper)}
-  .hero p{margin-top:10px;color:var(--muted)}
-  .today{display:inline-block;margin-top:22px;border:2px dashed var(--copper);padding:8px 18px}
+  .hero{text-align:center;padding:96px 20px 80px;position:relative;overflow:hidden;background:
+    radial-gradient(circle at 50% 0%,rgba(240,166,58,.18),transparent 60%),
+    linear-gradient(rgba(15,13,11,.82),rgba(15,13,11,.92)),
+    #121110;}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(circle,rgba(240,166,58,.55) 1.5px,transparent 2px);
+    background-size:70px 70px;opacity:.25}
+  .hero>*{position:relative;z-index:1}
+
+  /* ЛОГОТИП «КОФЕ СЕИЧАС» с огоньком */
+  .logo{font-family:"Russo One",sans-serif;font-size:clamp(2rem,9vw,4.4rem);line-height:1;letter-spacing:.03em;color:#fff;text-transform:uppercase;text-shadow:0 0 22px rgba(255,255,255,.3)}
+  .logo .y{position:relative;display:inline-block}
+  .logo .flame{position:absolute;left:50%;top:-.62em;width:.5em;height:.72em;transform:translateX(-50%);filter:drop-shadow(0 0 6px #ff5a1f)}
+  .slogan{margin-top:14px;font-size:.9rem;letter-spacing:.4em;text-transform:lowercase;color:rgba(255,255,255,.45)}
+  .today{display:inline-block;margin-top:24px;border:2px dashed var(--copper);padding:8px 18px;font-size:.9rem}
 
   section{max-width:960px;margin:0 auto;padding:50px 18px}
-  h2{font-size:2.2rem;color:var(--copper);border-bottom:2px solid var(--brick);padding-bottom:8px;margin-bottom:24px}
-  h3{font-size:1.2rem;margin:24px 0 10px}
+  h2{font-size:2rem;color:var(--copper);border-bottom:2px solid var(--brick);padding-bottom:8px;margin-bottom:24px}
+  h3{font-size:1.15rem;margin:24px 0 10px;color:var(--copper)}
 
-  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dotted #4a423c}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dotted var(--line)}
   .row small{display:block;color:var(--muted)}
-  .price{color:var(--copper);font-weight:bold;white-space:nowrap}
+  .price{color:var(--copper);font-weight:800;white-space:nowrap}
   .note{color:var(--muted);font-size:.9rem;margin-top:8px}
 
   /* КОМБО */
   .combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .combo{background:var(--panel);border:3px solid var(--copper);padding:22px;position:relative}
-  .combo .badge{position:absolute;top:-14px;right:14px;background:var(--brick);padding:4px 12px;font-size:.85rem}
-  .combo h3{margin-top:0;font-size:1.5rem}
-  .combo .big{font-size:2.2rem;color:var(--copper);font-family:Impact,sans-serif}
+  .combo{background:var(--panel);border:3px solid var(--copper);padding:22px;position:relative;border-radius:4px}
+  .combo .badge{position:absolute;top:-14px;right:14px;background:var(--brick);padding:4px 12px;font-size:.8rem;border-radius:3px}
+  .combo h3{margin-top:0;font-size:1.4rem;color:var(--text)}
+  .combo .big{font-size:2.2rem;color:var(--copper);font-family:"Russo One",sans-serif}
+
+  /* ЗЕРНО */
+  .bean{background:var(--panel);border:3px solid var(--copper);border-radius:4px;padding:24px;position:relative;overflow:hidden}
+  .bean::before{content:"☕";position:absolute;right:16px;top:10px;font-size:4rem;opacity:.08}
+  .bean .flag{font-size:2.4rem;line-height:1}
+  .bean h3{font-size:1.6rem;margin:6px 0 4px;color:var(--text)}
+  .bean .country{color:var(--copper);font-weight:800;letter-spacing:1px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .tag{background:#0b0a09;border:1px solid var(--copper);color:var(--copper);padding:6px 14px;border-radius:20px;font-size:.9rem;font-weight:600}
+  .bean .meta{color:var(--muted);font-size:.9rem;margin-top:6px}
+  .bean .meta b{color:var(--text)}
 
   /* СКИДКИ */
   .discounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .disc{background:var(--panel);border-left:6px solid var(--brick);padding:18px}
-  .disc b{font-size:2rem;color:var(--copper);display:block;font-family:Impact,sans-serif}
-  .say{margin-top:20px;padding:16px;background:#111;border:1px dashed var(--copper)}
+  .disc{background:var(--panel);border-left:6px solid var(--brick);padding:18px;border-radius:4px}
+  .disc b{font-size:2rem;color:var(--copper);display:block;font-family:"Russo One",sans-serif}
+  .say{margin-top:20px;padding:16px;background:#0b0a09;border:1px dashed var(--copper);border-radius:4px}
 
   /* ДЕСЕРТЫ */
-  details{background:var(--panel);margin:8px 0;padding:10px 14px;border-left:4px solid var(--copper)}
-  summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+  details{background:var(--panel);margin:8px 0;padding:10px 14px;border-left:4px solid var(--copper);border-radius:4px}
+  summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-weight:600}
   details p{margin-top:8px;color:var(--muted);font-size:.9rem}
   details p b{color:var(--text)}
 
   /* ЧАСЫ */
-  .hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted #4a423c;max-width:420px}
+  .hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted var(--line);max-width:420px}
 
   /* КОНТАКТЫ И КНОПКИ */
-  .address{font-size:1.2rem;margin-bottom:18px}
+  .address{font-size:1.15rem;margin-bottom:18px}
   .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .btn{display:block;text-align:center;text-decoration:none;padding:14px 16px;background:var(--panel);border:2px solid var(--copper);text-transform:uppercase;letter-spacing:1px}
+  .btn{display:block;text-align:center;text-decoration:none;padding:14px 16px;background:var(--panel);border:2px solid var(--copper);text-transform:uppercase;letter-spacing:1px;border-radius:4px;font-weight:600}
   .btn:hover{background:var(--copper);color:#111}
-  .btn.main{background:var(--copper);color:#111;font-weight:bold}
+  .btn.main{background:var(--copper);color:#111;font-weight:800}
 
-  footer{background:#111;text-align:center;padding:28px;color:var(--muted)}
+  /* ПЛАВАЮЩИЕ КНОПКИ */
+  .float{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;flex-direction:column;gap:8px}
+  .float a{width:52px;height:52px;border-radius:50%;background:var(--copper);color:#111;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+
+  footer{background:#0b0a09;text-align:center;padding:28px 28px 80px;color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -76,6 +102,7 @@
 <nav class="quick">
   <a class="hot" href="#combo">🔥 Комбо</a>
   <a class="hot" href="#discounts">% Скидки</a>
+  <a href="#beans">Зерно</a>
   <a href="#coffee">Кофе</a>
   <a href="#notcoffee">Не кофе</a>
   <a href="#lemonade">Лимонады</a>
@@ -87,8 +114,8 @@
 
 <!-- ===== ШАПКА ===== -->
 <header class="hero">
-  <h1>☕ Кофе сейчас</h1>
-  <p>Калининград · Советский проспект, 47А</p>
+  <h1 class="logo">Кофе се<span class="y">и<svg class="flame" viewBox="0 0 24 34" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e5251d"/><stop offset=".6" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffc233"/></linearGradient></defs><path fill="url(#fg)" d="M12 0c1 7 8 10 8 19a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4-1-5 0-10 2-15z"/></svg></span>час</h1>
+  <p class="slogan">повод не нужен</p>
   <div class="today" id="today">Режим работы ниже ↓</div>
 </header>
 
@@ -124,10 +151,29 @@
   </div>
 </section>
 
+<!-- ===== НАШЕ ЗЕРНО ===== -->
+<section id="beans">
+  <h2>Какое кофе мы используем</h2>
+  <div class="bean">
+    <div class="flag">🇪🇹</div>
+    <h3>Сидамо</h3>
+    <div class="country">ЭФИОПИЯ · АРАБИКА 100%</div>
+
+    <div class="tags">
+      <span class="tag">🍋 Лайм</span>
+      <span class="tag">🌿 Бергамот</span>
+      <span class="tag">🍵 Чёрный чай</span>
+    </div>
+
+    <p class="meta"><b>Обработка:</b> натуральная</p>
+  </div>
+  <p class="note" style="margin-top:14px">☕ В чашке — яркая кислинка цитруса, тонкий цветочный бергамот и мягкое послевкусие чёрного чая. Натуральная обработка даёт плотное тело и сладость.</p>
+</section>
+
 <!-- ===== КОФЕ ===== -->
 <section id="coffee">
   <h2>Кофе</h2>
-  <div class="row"><span>Двойной эспрессо</span><span class="price">160 ₽</span></div>
+  <div class="row"><span>Эспрессо</span><span class="price">135 ₽</span></div>
   <div class="row"><span>Американо</span><span class="price">160 ₽</span></div>
   <div class="row"><span>Капучино<small>250 мл / 350 мл</small></span><span class="price">195 / 235 ₽</span></div>
   <div class="row"><span>Латте<small>250 мл / 350 мл, цены как у капучино</small></span><span class="price">195 / 235 ₽</span></div>
@@ -218,7 +264,6 @@
     <summary><span>Эклер «Пекан»</span><span class="price">155 ₽</span></summary>
     <p>Классический заварной эклер с ореховым вкусом пекана. Нежная корочка и кремовая начинка.</p>
     <p><b>Аллергены:</b> яйцо, молоко, глютен, орехи (пекан).</p>
-    <!-- TODO: в присланном файле для эклера «Пекан» было скопировано описание «Манго-маракуйя». Вставьте настоящий состав. -->
   </details>
 
   <details>
@@ -263,35 +308,44 @@
   <h2>Контакты и отзывы</h2>
   <p class="address">📍 г. Калининград, Советский проспект, 47А</p>
   <div class="btns">
-    <a class="btn main" href="https://t.me/ZdesISeychas_kld_bot" target="_blank" rel="noopener">⭐ Оставить отзыв (Telegram-бот)</a>
-    <a class="btn" href="https://www.instagram.com/roman_kvasnitskiy?bqrl=MXJrZ2RpN3NsMXUyYw%3D%3D&utm_source=qr" target="_blank" rel="noopener">📸 Instagram</a>
-    <a class="btn" href="https://yandex.ru/maps/org/kofe_seychas/92180884721?si=9132n1evdxbufpkfyb8dkeavjm" target="_blank" rel="noopener">🗺 Яндекс Карты</a>
-    <a class="btn" href="https://2gis.ru/kaliningrad/geo/70000001118636494?inv_by=ad8993f0f02d4388a1f8eac87a79a303&inv_ts=1796143465" target="_blank" rel="noopener">🗺 2ГИС</a>
+    <a class="btn main" href="https://t.me/ZdesISeychas_kld_bot" target="_blank" rel="noopener">⭐️ Оставить отзыв (Telegram-бот)</a>
+    <a class="btn" href="https://www.instagram.com/here_now.coffee" target="_blank" rel="noopener">📸 Instagram</a>
+    <a class="btn" href="https://yandex.ru/maps/org/kofe_seychas/92180884721" target="_blank" rel="noopener">🗺 Яндекс Карты</a>
+    <a class="btn" href="https://2gis.ru/kaliningrad/geo/70000001118636494" target="_blank" rel="noopener">🗺 2ГИС</a>
   </div>
 </section>
 
-<footer>© Кофе сейчас · Калининград</footer>
+<footer>© Кофе сейчас · Калининград · повод не нужен</footer>
+
+<!-- ===== ПЛАВАЮЩИЕ КНОПКИ ===== -->
+<div class="float">
+  <a href="https://www.instagram.com/here_now.coffee" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+  <a href="https://t.me/ZdesISeychas_kld_bot" target="_blank" rel="noopener" aria-label="Оставить отзыв">⭐️</a>
+</div>
 
 <script>
   // Часы работы на сегодня
   var d = new Date().getDay();
   var open = (d === 0) ? 10 : (d === 6) ? 9 : 8;
-  document.getElementById('today').textContent = 'Сегодня работаем с ' + open + ':00 до 20:00';
-  var today = document.querySelector('.hours div[data-day="' + d + '"]');
-  if (today) { today.style.color = '#d9863a'; today.style.fontWeight = 'bold'; }
+  document.getElementById('today').textContent =
+    'Сегодня работаем с ' + open + ':00 до 20:00';
+  var todayRow = document.querySelector('.hours div[data-day="' + d + '"]');
+  if (todayRow) { todayRow.style.color = '#f0a63a'; todayRow.style.fontWeight = 'bold'; }
 
-  // Режим Telegram Mini App
-  if (window.Telegram && Telegram.WebApp) {
-    var tg = Telegram.WebApp;
+  // Telegram Mini App: только если открыто внутри Telegram
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg && tg.initData) {
     tg.ready();
     tg.expand();
-    // ссылки на t.me открываем средствами Telegram, остальные во внешнем браузере
-    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (a.href.indexOf('https://t.me/') === 0) tg.openTelegramLink(a.href);
-        else tg.openLink(a.href);
-      });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="http"]');
+      if (!a) return;
+      e.preventDefault();
+      if (/^https:\/\/(t\.me|telegram\.me)\//.test(a.href)) {
+        tg.openTelegramLink(a.href);
+      } else {
+        tg.openLink(a.href);
+      }
     });
   }
 </script>
